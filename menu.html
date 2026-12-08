@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Dhruv's Cafe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <nav class="navbar">
+    <a href="Home.html" class="logo"><span>Dhruv's</span> Cafe</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="Home.html">Home</a></li><li><a href="ABOUT.html">About</a></li>
+      <li><a class="active" href="menu.html">Menu</a></li><li><a href="Reviews.html">Reviews</a></li><li><a href="CONTACT.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <form class="nav-search" id="navSearch" role="search">
+        <input type="search" name="search" placeholder="Search menu" aria-label="Search menu">
+        <button type="submit" aria-label="Submit search">⌕</button>
+      </form>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">🌙</button><button class="cart-button" type="button" onclick="openCart()">🛒 <span class="cart-label">Cart</span><span class="cart-count">0</span></button>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header"><p class="eyebrow">OUR MENU</p><h1>Choose your favorite</h1></header>
+    <section class="section menu-section">
+      <div class="menu-toolbar">
+        <div class="menu-tabs" aria-label="Menu categories">
+          <button class="tab active" type="button" data-category="all">All</button>
+          <button class="tab" type="button" data-category="coffee">Coffee</button>
+          <button class="tab" type="button" data-category="food">Food</button>
+          <button class="tab" type="button" data-category="dessert">Desserts</button>
+        </div>
+        <input class="menu-search" id="menuSearch" type="search" placeholder="Search the menu..." aria-label="Search menu">
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card" data-category="coffee" data-name="Cappuccino coffee">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80" alt="Cappuccino">
+          <div class="menu-card-body"><div><h3>Cappuccino</h3><p>Rich espresso and creamy milk</p></div><strong>₹149</strong><button type="button" class="add-button" onclick="addToCart('Cappuccino',149)">Add to Cart</button></div>
+        </article>
+        <article class="menu-card" data-category="coffee" data-name="Cold Coffee">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80" alt="Cold Coffee">
+          <div class="menu-card-body"><div><h3>Cold Coffee</h3><p>Chilled, smooth and refreshing</p></div><strong>₹129</strong><button type="button" class="add-button" onclick="addToCart('Cold Coffee',129)">Add to Cart</button></div>
+        </article>
+        <article class="menu-card" data-category="coffee" data-name="Cafe Latte coffee">
+          <img src="https://images.unsplash.com/photo-1572449043416-55f4685c9bb7?auto=format&fit=crop&w=700&q=80" alt="Cafe Latte">
+          <div class="menu-card-body"><div><h3>Cafe Latte</h3><p>Espresso with silky milk</p></div><strong>₹159</strong><button type="button" class="add-button" onclick="addToCart('Cafe Latte',159)">Add to Cart</button></div>
+        </article>
+        <article class="menu-card" data-category="food" data-name="Veg Burger">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Veg Burger">
+          <div class="menu-card-body"><div><h3>Veg Burger</h3><p>Crispy patty and fresh vegetables</p></div><strong>₹179</strong><button type="button" class="add-button" onclick="addToCart('Veg Burger',179)">Add to Cart</button></div>
+        </article>
+        <article class="menu-card" data-category="food" data-name="Veg Sandwich">
+          <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80" alt="Veg Sandwich">
+          <div class="menu-card-body"><div><h3>Veg Sandwich</h3><p>Grilled with cheese and herbs</p></div><strong>₹139</strong><button type="button" class="add-button" onclick="addToCart('Veg Sandwich',139)">Add to Cart</button></div>
+        </article>
+        <article class="menu-card" data-category="dessert" data-name="Chocolate Brownie dessert">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" alt="Chocolate Brownie">
+          <div class="menu-card-body"><div><h3>Chocolate Brownie</h3><p>Warm, fudgy and chocolatey</p></div><strong>₹169</strong><button type="button" class="add-button" onclick="addToCart('Chocolate Brownie',169)">Add to Cart</button></div>
+        </article>
+      </div>
+      <p id="menuStatus" class="menu-status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer><div class="footer-grid"><div><h3>☕ Dhruv's Cafe</h3><p>Coffee, food, and happiness.</p></div><div><h3>Explore</h3><a href="Home.html">Home</a><a href="ABOUT.html">About</a><a href="CONTACT.html">Contact</a></div><div><h3>Hours</h3><p>Every day<br>9:00 AM – 10:00 PM</p></div></div><p class="footer-bottom">© 2026 Dhruv's Cafe.</p></footer>
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)"><aside class="cart"><div class="cart-header"><h2>Your Cart</h2><button type="button" class="close-cart" onclick="closeCart()">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="cart-total"><span>Total</span><strong>₹<span id="cartTotal">0</span></strong></div><button class="checkout-btn" type="button" onclick="checkout()">Place Order</button></div></aside></div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

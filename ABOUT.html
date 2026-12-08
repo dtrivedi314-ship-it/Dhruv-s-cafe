@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Dhruv's Cafe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <nav class="navbar">
+    <a href="Home.html" class="logo"><span>Dhruv's</span> Cafe</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="Home.html">Home</a></li>
+      <li><a class="active" href="ABOUT.html">About</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="Reviews.html">Reviews</a></li>
+      <li><a href="CONTACT.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <form class="nav-search" id="navSearch" role="search">
+        <input type="search" name="search" placeholder="Search menu" aria-label="Search menu">
+        <button type="submit" aria-label="Submit search">⌕</button>
+      </form>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">🌙</button>
+      <button class="cart-button" type="button" onclick="openCart()">🛒 <span class="cart-label">Cart</span><span class="cart-count">0</span></button>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header"><p class="eyebrow">OUR STORY</p><h1>Made for good moments</h1></header>
+    <section class="section about-layout">
+      <div class="about-photo" role="img" aria-label="A cozy cafe table"></div>
+      <div class="about-copy">
+        <p class="eyebrow dark">DHruv'S CAFE</p>
+        <h2>A cup of happiness in every sip.</h2>
+        <p>Welcome to Dhruv's Cafe — a place where great coffee, tasty food, and good conversations come together.</p>
+        <p>Whether you're meeting friends, working on a laptop, or simply relaxing with your favorite drink, our cafe is here to make your day better.</p>
+        <ul class="check-list">
+          <li>Fresh ingredients</li><li>Premium coffee beans</li><li>Cozy atmosphere</li><li>Friendly service</li>
+        </ul>
+        <a class="btn btn-primary" href="menu.html">See Our Menu</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div><h3>☕ Dhruv's Cafe</h3><p>Coffee, food, and happiness served fresh every day.</p></div>
+      <div><h3>Explore</h3><a href="Home.html">Home</a><a href="menu.html">Our Menu</a><a href="CONTACT.html">Contact</a></div>
+      <div><h3>Opening Hours</h3><p>Every day<br>9:00 AM – 10:00 PM</p></div>
+    </div>
+    <p class="footer-bottom">© 2026 Dhruv's Cafe. All Rights Reserved.</p>
+  </footer>
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)"><aside class="cart"><div class="cart-header"><h2>Your Cart</h2><button type="button" class="close-cart" onclick="closeCart()">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="cart-total"><span>Total</span><strong>₹<span id="cartTotal">0</span></strong></div><button class="checkout-btn" type="button" onclick="checkout()">Place Order</button></div></aside></div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Dhruv's Cafe</title><link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <nav class="navbar">
+    <a href="Home.html" class="logo"><span>Dhruv's</span> Cafe</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <ul class="nav-links"><li><a href="Home.html">Home</a></li><li><a href="ABOUT.html">About</a></li><li><a href="menu.html">Menu</a></li><li><a href="Reviews.html">Reviews</a></li><li><a class="active" href="CONTACT.html">Contact</a></li></ul>
+    <div class="nav-actions">
+      <form class="nav-search" id="navSearch" role="search">
+        <input type="search" name="search" placeholder="Search menu" aria-label="Search menu">
+        <button type="submit" aria-label="Submit search">⌕</button>
+      </form>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">🌙</button><button class="cart-button" type="button" onclick="openCart()">🛒 <span class="cart-label">Cart</span><span class="cart-count">0</span></button>
+    </div>
+  </nav>
+  <main>
+    <header class="page-header"><p class="eyebrow">COME VISIT US</p><h1>We'd love to serve you</h1></header>
+    <section class="section contact-layout">
+      <div class="contact-info">
+        <h2>Dhruv's Cafe</h2>
+        <p>Your Cafe Address, Your City</p>
+        <div class="contact-item"><span>📞</span><div><small>Phone</small><strong>+91 98765 43210</strong></div></div>
+        <div class="contact-item"><span>⏰</span><div><small>Opening Hours</small><strong>Every day: 9:00 AM – 10:00 PM</strong></div></div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <h2>Send us a message</h2>
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="tel" name="mobile" placeholder="Mobile number" pattern="[0-9]{10}" title="Enter a 10-digit mobile number" required>
+        <textarea name="message" placeholder="Your Message" minlength="10" required></textarea>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+  <footer><div class="footer-grid"><div><h3>☕ Dhruv's Cafe</h3><p>Coffee, food, and happiness.</p></div><div><h3>Explore</h3><a href="Home.html">Home</a><a href="ABOUT.html">About</a><a href="menu.html">Menu</a></div><div><h3>Follow Us</h3><p>Instagram · Facebook · YouTube</p></div></div><p class="footer-bottom">© 2026 Dhruv's Cafe.</p></footer>
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)"><aside class="cart"><div class="cart-header"><h2>Your Cart</h2><button type="button" class="close-cart" onclick="closeCart()">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="cart-total"><span>Total</span><strong>₹<span id="cartTotal">0</span></strong></div><button class="checkout-btn" type="button" onclick="checkout()">Place Order</button></div></aside></div>
+  <div class="toast" id="toast"></div><script src="script.js"></script>
+</body>
+</html>
